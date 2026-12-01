@@ -1,10 +1,9 @@
 // Tests unitarios de isValidDni (regla 1).
 // Los casos están en la Tabla 4 del enunciado. Es una función pura: misma entrada, mismo resultado. No necesita mocks.
-const Test = require("supertest/lib/test");
 const isValidDni = require("../../src/utils/dni.validator");
 
 describe("isValidDni", () => {
-  Test("DNI valido con letra mayuscula",()=>{
+  test("DNI valido con letra mayuscula",()=>{
     const dni = "12345678Z";
     const resultado = isValidDni(dni);
 
@@ -20,19 +19,19 @@ describe("isValidDni", () => {
     
   });
 
-  Test("DNI valido con letra minuscula",()=>{
+  test("DNI valido con letra minuscula",()=>{
     const dni = "12345678z";
     const resultado = isValidDni(dni);
     expect(resultado).toBe(true);
   });
 
-  Test("Letra de control incorrecta",()=>{
+  test("Letra de control incorrecta",()=>{
     const dni = "12345678A";
     const resultado = isValidDni(dni);
     expect(resultado).toBe(false);
   });
 
-  Test("Longitud incorrecta",()=>{
+  test("Longitud incorrecta",()=>{
     const dni = "1234567Z";
     const resultado = isValidDni(dni);
 
@@ -42,19 +41,19 @@ describe("isValidDni", () => {
     expect(resultado2).toBe(false);
   });
 
-  Test("No es una cadena de texto",()=>{
-  const dni = 12345678;
-  const resultado = isValidDni(dni);
+  test("No es una cadena de texto",()=>{
+    const dni = 12345678;
+    const resultado = isValidDni(dni);
 
-  const dni2 = null
-  const resultado2 = isValidDni(dni2);
+    const dni2 = null
+    const resultado2 = isValidDni(dni2);
 
-  const dni3 = undefined
-  const resultado3 = isValidDni(dni3);
+    const dni3 = undefined
+    const resultado3 = isValidDni(dni3);
 
-  expect(resultado).toBe(false);
-  expect(resultado2).toBe(false);
-  expect(resultado3).toBe(false);
+    expect(resultado).toBe(false);
+    expect(resultado2).toBe(false);
+    expect(resultado3).toBe(false);
   });
 
 
